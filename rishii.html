@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K. K. Memorial School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #eef3ff;
+      color: #333;
+      scroll-behavior: smooth;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    /* Dark Mode Styles */
+    body.dark {
+      background-color: #0e1a2b;
+      color: #e0e0e0;
+    }
+
+    body.dark header,
+    body.dark nav,
+    body.dark footer {
+      background: #001a44;
+    }
+
+    body.dark .about,
+    body.dark .courses,
+    body.dark .teachers,
+    body.dark .contact,
+    body.dark .achievements,
+    body.dark .principal,
+    body.dark .admission {
+      background-color: #14294d;
+      color: #f0f0f0;
+      box-shadow: 0 0 10px rgba(255,255,255,0.1);
+    }
+
+    header {
+      background: linear-gradient(90deg, #003b95, #0078ff);
+      color: white;
+      text-align: center;
+      padding: 30px 0 40px;
+      position: relative;
+    }
+
+    header img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid white;
+    }
+
+    header h1 {margin-top: 10px; font-size: 2.4em;}
+    header p {font-style: italic; font-size: 1.1em; opacity: 0.9;}
+
+    /* Dark mode toggle button */
+    .toggle-btn {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      background-color: #ffcc00;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .toggle-btn:hover {background-color: #ffd84d;}
+
+    nav {
+      background-color: #002b66;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      padding: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    nav a:hover {color: #ffd60a;}
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+      url('https://images.unsplash.com/photo-1600962815726-457c1f95c9b5?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+      height: 350px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-shadow: 2px 2px 8px #000;
+      font-size: 2.2em;
+      font-weight: 600;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {from{opacity:0;} to{opacity:1;}}
+
+    section {padding: 40px 10%;}
+
+    .about, .courses, .teachers, .contact, .achievements, .principal, .admission, .map {
+      background-color: white;
+      margin-bottom: 40px;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .about:hover, .courses:hover, .teachers:hover, .contact:hover, .achievements:hover, .principal:hover, .admission:hover, .map:hover {
+      transform: translateY(-5px);
+    }
+
+    h2 {
+      color: #004aad;
+      border-left: 5px solid #004aad;
+      padding-left: 10px;
+      margin-bottom: 15px;
+    }
+
+    ul {list-style: none; padding-left: 10px;}
+    ul li {margin-bottom: 8px; padding-left: 20px; position: relative;}
+    ul li::before {content:"?"; color:#004aad; position:absolute; left:0; top:0;}
+
+    /* Slideshow */
+    .slideshow-container {position:relative; max-width:100%; margin:auto; border-radius:10px; overflow:hidden;}
+    .mySlides {display:none; width:100%;}
+    .slideshow-container img {width:100%; height:400px; object-fit:cover;}
+    .dot-container {text-align:center; margin-top:15px;}
+    .dot {
+      height:15px; width:15px; margin:0 5px; background:#bbb; border-radius:50%; display:inline-block;
+      transition:background-color 0.6s ease;
+    }
+    .active {background-color:#004aad;}
+
+    form label {font-weight:600; color:#004aad;}
+    input, select, textarea {
+      width:100%; padding:10px; margin:8px 0 16px 0; border:1px solid #ccc; border-radius:5px; font-family:inherit;
+      transition:border 0.3s;
+    }
+    input:focus, textarea:focus, select:focus {border:1px solid #004aad; outline:none;}
+
+    button {
+      background-color:#004aad; color:white; border:none; padding:12px 30px; border-radius:5px; cursor:pointer;
+      font-weight:600; transition:background 0.3s;
+    }
+    button:hover {background-color:#003380;}
+
+    footer {
+      background-color:#004aad; color:white; text-align:center; padding:15px; font-size:0.95em;
+    }
+
+    .principal-message {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 20px;
+    }
+
+    .principal-message img {
+      width: 180px; height: 180px; border-radius: 50%; border: 3px solid #004aad;
+    }
+
+    .principal-message div {
+      flex: 1;
+      font-size: 1.05em;
+      line-height: 1.6;
+    }
+
+    iframe {
+      width: 100%;
+      height: 350px;
+      border: none;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 768px) {
+      nav {flex-wrap: wrap;}
+      .principal-message {flex-direction: column; text-align: center;}
+      .hero {font-size: 1.5em;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="School Logo" />
+    <h1>K. K. Memorial School</h1>
+    <p>Knowledge is the key to success</p>
+    <button class="toggle-btn" onclick="toggleDarkMode()">?? Dark Mode</button>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#principal">Principal</a>
+    <a href="#courses">Courses</a>
+    <a href="#teachers">Teachers</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#admission">Admission</a>
+    <a href="#contact">Contact</a>
+    <a href="#map">Location</a>
+  </nav>
+
+  <div class="hero">Welcome to K. K. Memorial School</div>
+
+  <!-- Gallery -->
+  <section class="gallery">
+    <div class="slideshow-container">
+      <div class="mySlides fade">
+        <img src="https://images.unsplash.com/photo-1596496050224-9f52ce58a67e?auto=format&fit=crop&w=1200&q=80" alt="School Event 1" />
+      </div>
+      <div class="mySlides fade">
+        <img src="https://images.unsplash.com/photo-1554755229-ca4470e07232?auto=format&fit=crop&w=1200&q=80" alt="School Event 2" />
+      </div>
+      <div class="mySlides fade">
+        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1200&q=80" alt="Classroom" />
+      </div>
+    </div>
+    <div class="dot-container">
+      <span class="dot"></span> 
+      <span class="dot"></span> 
+      <span class="dot"></span> 
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <h2>About Us</h2>
+    <p>K. K. Memorial School is a premier educational institution dedicated to nurturing students with knowledge, discipline, and creativity. We aim to empower young minds to become responsible citizens and confident leaders of tomorrow.</p>
+  </section>
+
+  <!-- Principal -->
+  <section id="principal" class="principal">
+    <h2>Principals Message</h2>
+    <div class="principal-message">
+      <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" alt="Principal" />
+      <div>
+        <p>Dear Students and Parents,</p>
+        <p>Welcome to K. K. Memorial School, where education meets excellence. Our focus is to foster curiosity, creativity, and confidence in every child. We believe in holistic development  balancing academics, sports, and moral values  to prepare students for lifes challenges.</p>
+        <p> <strong>Dr. Madhuri tiwari</strong><br>Principal</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section id="courses" class="courses">
+    <h2>Courses Offered</h2>
+    <ul>
+      <li>CBSE-based education from Class 1 to 10</li>
+      <li>Smart classrooms and modern computer education</li>
+      <li>Special coaching in Science, Mathematics, and English</li>
+      <li>Sports, Music, Yoga, and Art activities</li>
+    </ul>
+  </section>
+
+  <!-- Teachers -->
+  <section id="teachers" class="teachers">
+    <h2>Our Teachers</h2>
+    <ul>
+      <li>Mr. Ajay  Mathematics</li>
+      <li>Ms. Lavkush Hindi</li>
+      <li>Mr. Ritesh  Science</li>
+      <li>Mr. Amit Computer</li>
+    </ul>
+  </section>
+
+  <!-- Achievements -->
+  <section id="achievements" class="achievements">
+    <h2>Our Achievements</h2>
+    <ul>
+      <li> Ranked among Top 10 Schools in the District (2024)</li>
+      <li> 100% Board Exam Pass Rate for 3 consecutive years</li>
+      <li> State-level Gold Medal in Science Olympiad</li>
+      <li> Winners of Inter-School Cricket Championship</li>
+    </ul>
+  </section>
+
+  <!-- Admission Form -->
+  <section id="admission" class="admission">
+    <h2>Admission Form</h2>
+    <form>
+      <label>Student Name:</label>
+      <input type="text" placeholder="Enter student's full name" required>
+
+      <label>Date of Birth:</label>
+      <input type="date" required>
+
+      <label>Class Applying For:</label>
+      <select required>
+        <option value="">Select Class</option>
+        <option>Nursery</option>
+        <option>Class 1</option>
+        <option>Class 5</option>
+        <option>Class 8</option>
+        <option>Class 10</option>
+      </select>
+
+      <label>Parent's Name:</label>
+      <input type="text" placeholder="Enter parent's name" required>
+
+      <label>Contact Number:</label>
+      <input type="tel" placeholder="Enter phone number" required>
+
+      <label>Address:</label>
+      <textarea rows="3" placeholder="Enter your address"></textarea>
+
+      <button type="submit">Submit Application</button>
+    </form>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form>
+      <label>Your Name:</label>
+      <input type="text" placeholder="Enter your name" required>
+
+      <label>Email:</label>
+      <input type="email" placeholder="Enter your email" required>
+
+      <label>Message:</label>
+      <textarea rows="4" placeholder="Write your message here"></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Map Section -->
+  <section id="map" class="map">
+    <h2>Our Location</h2>
+    <p>Visit us at: <strong>Manu ka Purva, Khaga, Fatehpur, Uttar Pradesh</strong></p>
+    <iframe src="https://www.google.com/maps?q=Manu%20ka%20Purva%20Khaga%20Fatehpur%20Uttar%20Pradesh&output=embed"></iframe>
+  </section>
+
+  <footer>
+    <p 2025 K. K. Memorial School | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Slideshow
+    let slideIndex = 0;
+    showSlides();
+    function showSlides() {
+      let i;
+      const slides = document.getElementsByClassName("mySlides");
+      const dots = document.getElementsByClassName("dot");
+      for (i = 0; i < slides.length; i++) slides[i].style.display = "none";  
+      slideIndex++;
+      if (slideIndex > slides.length) {slideIndex = 1}    
+      for (i = 0; i < dots.length; i++) dots[i].className = dots[i].className.replace(" active", "");
+      slides[slideIndex-1].style.display = "block";  
+      dots[slideIndex-1].className += " active";
+      setTimeout(showSlides, 4000);
+    }
+
+    // Dark mode toggle
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+    }
+  </script>
+</body>
+</html>
